@@ -7,18 +7,41 @@
 
 import SwiftUI
 
-struct ContentView: View {
+// MARK: - Model
+@Observable
+class UserProfile {
+    var name: String = "Mariami"
+    var email: String = "mariami@epam.com"
+}
+
+// MARK: - View
+struct ProfileView: View {
+    @State private var profile = UserProfile()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 20) {
+            Text("User Profile")
+                .font(.title)
+                .bold()
+            
+            TextField("Enter name", text: $profile.name)
+                .textFieldStyle(.roundedBorder)
+                .padding(.horizontal)
+            
+            TextField("Enter email", text: $profile.email)
+                .textFieldStyle(.roundedBorder)
+                .padding(.horizontal)
+            
+            Divider()
+            
+            Text("Name: \(profile.name)")
+            Text("Email: \(profile.email)")
         }
         .padding()
     }
 }
 
 #Preview {
-    ContentView()
+    ProfileView()
 }
+
